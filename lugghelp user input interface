@@ -73,18 +73,18 @@
             <input type="tel" id="mobile" name="mobile" placeholder="Enter your mobile number" pattern="[0-9]{10}" required>
             <small class="form-note">Please enter a 10-digit mobile number.</small>
 
-            <label for="old hostel block">Old Hostel Block (Room No.):</label>
+            <label for="from">Old Hostel Block (Room No.):</label>
             <input type="text" id="from" name="from" placeholder="Enter departure location" required>
 
-            <label for="new hostel">New Hostel Block (Room No.):</label>
+            <label for="to">New Hostel Block (Room No.):</label>
             <input type="text" id="to" name="to" placeholder="Enter destination location" required>
 
             <label for="date">Date:</label>
-            <input type="text" id="to" name="to" placeholder="DD/MM/YYYY" required>
+            <input type="text" id="date" name="date" placeholder="DD/MM/YYYY" required>
 
             <label for="time">Time:</label>
-            <input type="text" id="to" name="to" placeholder="00:00 " required>
-            <select id="time" name="transport" required>
+            <input type="text" id="time" name="time" placeholder="00:00 " required>
+            <select id="meridiem" name="meridiem" aria-label="AM or PM" required>
                 <option value="am">AM</option>
                 <option value="pm">PM</option>
                 
