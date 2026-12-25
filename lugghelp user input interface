@@ -32,7 +32,7 @@
             color: #555;
         }
 
-        input[type="text"], input[type="tel"], select {
+        input[type="text"], input[type="tel"], input[type="date"], input[type="time"] {
             width: 100%;
             padding: 8px;
             margin-bottom: 15px;
@@ -80,15 +80,10 @@
             <input type="text" id="to" name="to" placeholder="Enter destination location" required>
 
             <label for="date">Date:</label>
-            <input type="text" id="date" name="date" placeholder="DD/MM/YYYY" required>
+            <input type="date" id="date" name="date" required>
 
             <label for="time">Time:</label>
-            <input type="text" id="time" name="time" placeholder="00:00 " required>
-            <select id="meridiem" name="meridiem" aria-label="AM or PM" required>
-                <option value="am">AM</option>
-                <option value="pm">PM</option>
-                
-            </select>
+            <input type="time" id="time" name="time" required>
 
             <input type="submit" value="Submit">
         </form>
