@@ -4,13 +4,19 @@ import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import { db } from './firebase';
 import { collection, onSnapshot } from 'firebase/firestore';
 
+// Leaflet throws on a missing or non-numeric coordinate, which takes the whole map down
+const isCoordinate = (value) =>
+  value !== null && value !== '' && Number.isFinite(Number(value));
+
 const ShuttleMap = () => {
   const [shuttles, setShuttles] = useState([]);
 
   // Fetch shuttle data from Firebase Firestore
   useEffect(() => {
     const unsubscribe = onSnapshot(collection(db, 'shuttles'), (snapshot) => {
-      const shuttleData = snapshot.docs.map(doc => doc.data());
+      const shuttleData = snapshot.docs
+        .map(doc => doc.data())
+        .filter(({ latitude, longitude }) => isCoordinate(latitude) && isCoordinate(longitude));
       setShuttles(shuttleData);
     });
 
